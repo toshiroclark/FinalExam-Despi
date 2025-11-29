@@ -1,5 +1,6 @@
 import languageCodes from "./utils/languageCodes"
 import httpRequest from "./utils/http-request"
+import * as languageSpoken from './language_spoken';
 import "regenerator-runtime/runtime";
 
 const { languageInEnglish, alpha2Codes } = languageCodes;
@@ -34,6 +35,22 @@ const { languageInEnglish, alpha2Codes } = languageCodes;
  const getResponse = (language: string, listOfPlaces: string | any[] | undefined) => {
   return `${capitalize(language)} is spoken in ${listOfPlaces.length} countries around the world`
 }
+
+it("converts array of country data objects to array of countries", () => {
+  // Step 5: Test the countryExtractor() function
+  // Sample test data matching the example in the task
+  const countriesAllData = [
+    {name: "Argentina", capital: "Buenos Aires"},
+    {name: "Belize", capital: "Belmopan"},
+    {name: "Bolivia", capital: "Sucre"}
+  ];
+  
+  const countryNames = ["Argentina", "Belize", "Bolivia"];
+  
+  const actualValue = languageSpoken.countryExtractor(countriesAllData);
+  
+  expect(actualValue).toEqual(countryNames);
+});
 
 export{
   capitalize,
